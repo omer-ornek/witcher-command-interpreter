@@ -1,7 +1,7 @@
 #include <iostream>
 #include <string>
 #include <vector>
-
+#include "io.h"
 /*
  * C++ Template for the Witcher Inventory and Event Tracking System.
  *
@@ -11,9 +11,8 @@
  *
  * Currently, this template simulates responses using a pre-defined output vector.
  * Replace the simulation with your own logic once implemented.
- */
-
-std::vector<std::string> output = {
+ 
+ std::vector<std::string> output = {
     "Alchemy ingredients obtained\n",                     // Geralt loots 5 Rebis
     "Alchemy ingredients obtained\n",                     // Geralt loots 4 Vitriol, 1 Quebrith
     "New alchemy formula obtained: Black Blood\n",        // Learns Black Blood formula
@@ -35,40 +34,30 @@ std::vector<std::string> output = {
     "Alchemy item created: Swallow\n",                    // Brews Swallow (second attempt)
     "1\n",                                                 // Total potion Swallow?
     "Exit"
-};
+}; */
 
 // Placeholder for student's command processor
 // int execute_line(const std::string& line) { return 0; }
+
+using namespace std;
 
 int main() {
     std::string line;
     size_t index = 0;
 
-
     while (true) {
-        std::cout << ">> ";
-        std::getline(std::cin, line);
+        cout << ">> ";
+        flush(cout);  // Ensure all buffered output is written before prompting input 
+                
+        getline(cin, line);
 
-        if (std::cin.eof() || line == "Exit")
+        if (cin.eof() || line == "Exit")
             break;
 
-        std::cerr << "Received: " << line << std::endl;
-
-        // Uncomment and implement when ready:
-        /*
-        int result = execute_line(line);
+        int result = io::execute_line(line);
         if (result == -1) {
             std::cout << "INVALID\n";
         }
-        */
-
-        // Simulated response output
-        if (index < output.size()) {
-            std::cout << output[index++];
-        } else {
-            std::cout << "NO MORE RESPONSES\n";
-        }
     }
-
     return 0;
 }
