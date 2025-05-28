@@ -126,10 +126,12 @@ int io::execute_line(const string& line) {
         if (tokens[1] == "loots") {
             if (!io::check_ingredient(tokens, 2, n-1)) return -1; // Invalid line
             functions::loot(2, n-1, tokens); // loot function
+            return 0;
         }
         else if (tokens[1] == "brews") {
             if (!check_potion_name(line, tokens, 2, n-1)) return -1; // Invalid line n-1 is the last token
             functions::brew(2, n-1, tokens); // brew function
+            return 0;
         }
         else if (tokens[1] == "learns") {   // Geralt learns x potion consist of 3 bla
             if (n < 8) return -1; // Invalid line at least 8 tokens are required
