@@ -1,11 +1,12 @@
 # ------------ configuration ------------
 CXX  := g++
+CXXFLAGS := -std=c++17
 EXEC := witchertracker
 SRC  := $(wildcard src/*.cpp)
 
 # ------------ build rules --------------
 $(EXEC):
-	$(CXX) $(SRC) -o $(EXEC)
+	$(CXX) $(CXXFLAGS) $(SRC) -o $(EXEC)
 
 # ------------ helper targets ----------
 grade: $(EXEC)
