@@ -6,6 +6,12 @@
 
 using namespace std;
 
+/**
+ * @class functions
+ * @brief Contains all static handler functions for game commands such as looting, brewing, learning, and querying.
+ * 
+ * This class encapsulates interpreter logic that processes user commands and updates internal game state accordingly.
+ */
 class functions {
 public:
 
@@ -44,7 +50,7 @@ public:
     /*
         * Function: brew
         * --------------------
-        * This function brews a potion if the formula is known and there are enough ingredients. Print the according message.
+        * @brief This function brews a potion if the formula is known and there are enough ingredients. Print the according message.
         * @param pot_start: The starting index of the potion name in the tokens vector.
         * @param pot_end: The ending index of the potion name in the tokens vector.
         * @param tokens: The vector of tokens containing the potion name.    
@@ -53,7 +59,7 @@ public:
     /*
         * Function: learn_formula
         * --------------------
-        * This function learns a new potion formula and adds it to the Potions map.
+        * @brief This function learns a new potion formula and adds it to the Potions map.
         * @param pot_start: The starting index of the potion name in the tokens vector.
         * @param pot_end: The ending index of the potion name in the tokens vector.
         * @param ing_start: The starting index of the ingredients in the tokens vector.
@@ -65,7 +71,7 @@ public:
     /*
         * Function: learn_effective_sign
         * --------------------
-        * This function learns the effectiveness of a sign against a monster. Print the according message.
+        * @brief This function learns the effectiveness of a sign against a monster. Print the according message.
         * @param sign_pos: The index of the sign in the tokens vector.
         * @param mons_pos: The index of the monster in the tokens vector.
         * @param tokens: The vector of tokens containing the sign and monster names.
@@ -75,7 +81,7 @@ public:
     /*
         * Function: learn_effective_potion
         * --------------------
-        * This function learns the effectiveness of a potion against a monster. Print the according message.
+        * @brief This function learns the effectiveness of a potion against a monster. Print the according message.
         * @param pot_start: The starting index of the potion name in the tokens vector.
         * @param pot_end: The ending index of the potion name in the tokens vector.
         * @param mons_pos: The index of the monster in the tokens vector.
@@ -86,7 +92,7 @@ public:
     /*
         * Function: trade
         * --------------------
-        * This function trades a list of trophies for a list of ingredients. Print the according message.
+        * @brief This function trades a list of trophies for a list of ingredients. Print the according message.
         * @param troph_list_start: The starting index of the trophy list in the tokens vector.
         * @param troph_list_end: The ending index of the trophy list in the tokens vector.
         * @param ingr_list_start: The starting index of the ingredient list in the tokens vector.
@@ -98,7 +104,7 @@ public:
     /* 
         * Function: encounter
         * --------------------
-        * This function handles the encounter with a monster. Print the according message.
+        * @brief This function handles the encounter with a monster. Print the according message.
         * @param monster_pos: The index of the monster in the tokens vector.
         * @param tokens: The vector of tokens containing the monster name.
     */
@@ -114,7 +120,7 @@ public:
     /* 
         * Function: print_specific_potion
         * --------------------
-        * This function prints the number of a specific potion in the inventory.
+        * @brief This function prints the number of a specific potion in the inventory.
         * @param pot_start: The starting index of the potion name in the tokens vector.
         * @param pot_end: The ending index of the potion name in the tokens vector.
         * @param tokens: The vector of tokens containing the potion name.
@@ -124,14 +130,14 @@ public:
     /* 
         * Function: print_total_trophy
         * --------------------
-        * This function prints all the trophies in the inventory.
+        * @brief This function prints all the trophies in the inventory.
     */
     static void print_total_trophy();
 
     /* 
         * Function: print_specific_trophy
         * --------------------
-        * This function prints the number of a specific trophy in the inventory.
+        * @brief This function prints the number of a specific trophy in the inventory.
         * @param troph_pos: The index of the trophy in the tokens vector.
         * @param tokens: The vector of tokens containing the trophy name.
     */
@@ -140,14 +146,14 @@ public:
     /* 
         * Function: print_total_ingredient
         * --------------------
-        * This function prints all the ingredients in the inventory.
+        * @brief This function prints all the ingredients in the inventory.
     */
     static void print_total_ingredient();
 
     /* 
         * Function: print_specific_ingredient
         * --------------------
-        * This function prints the number of a specific ingredient in the inventory.
+        * @brief This function prints the number of a specific ingredient in the inventory.
         * @param ing_pos: The index of the ingredient in the tokens vector.
         * @param tokens: The vector of tokens containing the ingredient name.
     */
@@ -156,7 +162,7 @@ public:
     /* 
         * Function: what_is_in
         * --------------------
-        * This function prints the fomrula of a potion. 
+        * @brief This function prints the fomrula of a potion. 
         * If the formula is not known it prints the according message.
         * @param pot_start: The starting index of the potion name in the tokens vector.
         * @param pot_end: The ending index of the potion name in the tokens vector.
@@ -167,7 +173,7 @@ public:
     /* 
         * Function: what_is_effective
         * --------------------
-        * This function prints all the effective signs and potions against a monster.
+        * @brief This function prints all the effective signs and potions against a monster.
         * If the effectiveness is not known it prints the according message.
         * @param mons_pos: The index of the monster in the tokens vector.
         * @param tokens: The vector of tokens containing the monster name.

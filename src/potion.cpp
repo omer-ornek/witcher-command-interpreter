@@ -6,8 +6,19 @@
 #include "potion.hpp"
 using namespace std;
 
+// Global map to store all potions
 map<string, Potion> Potion::Potions;
 
+/**
+ * @brief Learns a new potion formula and stores it in the Potions map.
+ * 
+ * If the potion already exists, nothing changes.
+ * Ingredients are sorted by quantity (descending), then alphabetically.
+ * 
+ * @param name Name of the potion.
+ * @param formula Vector of ingredient pairs (amount, name).
+ * @return 1 if the potion was newly learned, 0 if it already existed.
+ */
 int Potion::learnFormula(string name, vector<pair<int,string> >& formula) {
     auto it = Potions.find(name);
     if (it == Potions.end()) {
@@ -27,6 +38,12 @@ int Potion::learnFormula(string name, vector<pair<int,string> >& formula) {
     }
 }
 
+/**
+ * @brief Returns the current number of potions available for a given name.
+ * 
+ * @param name Name of the potion.
+ * @return The number of potions brewed and not yet used. Returns 0 if unknown.
+ */
 int Potion::getPotionNum(string name) {
     auto it = Potions.find(name);
     if (it == Potions.end()) {
@@ -35,6 +52,12 @@ int Potion::getPotionNum(string name) {
     return it->second.numberOfPotion; // Return the number of potions
 }
 
+/**
+ * @brief Checks if all required ingredients for a potion are available.
+ * 
+ * @param name Name of the potion.
+ * @return true if all ingredients are present in sufficient quantity, false otherwise.
+ */
 bool Potion::check_ingredients(string name) {
     auto it = Potions.find(name);
     const Potion& potion = it->second; // only called if potion exists so safe
@@ -46,6 +69,14 @@ bool Potion::check_ingredients(string name) {
     return true;    
 }
 
+/**
+ * @brief Attempts to brew a potion if ingredients are sufficient.
+ * 
+ * Deducts required ingredients from the inventory if successful.
+ * 
+ * @param name Name of the potion.
+ * @return 2 if successfully brewed, 1 if not enough ingredients, 0 if unknown potion.
+ */
 int Potion::brew_potion(string name) {
     auto it = Potions.find(name);
     if (it == Potions.end()) {
@@ -64,6 +95,12 @@ int Potion::brew_potion(string name) {
     return 2;
 }
 
+/**
+ * @brief Uses a potion (if available) and decreases its count.
+ * 
+ * @param name Name of the potion to use.
+ * @return true if the potion was used successfully, false if none available or unknown.
+ */
 bool Potion::use_potion(string name) {
     auto it = Potions.find(name);
     if (it == Potions.end()) {
@@ -78,6 +115,11 @@ bool Potion::use_potion(string name) {
     }
 }
 
+/**
+ * @brief Prints all potions with positive count.
+ * 
+ * Format: "2 Swallow, 1 Thunderbolt". If none exist, prints "None".
+ */
 void Potion::print_all_potions() {
     int count = 0;
     for (const auto& potion : Potions) {
@@ -95,6 +137,13 @@ void Potion::print_all_potions() {
     }
 }
 
+/**
+ * @brief Prints the formula (ingredients) of a given potion.
+ * 
+ * Format: "3 Vitriol, 2 Rebis". If potion is unknown, prints a warning.
+ * 
+ * @param name Name of the potion.
+ */
 void Potion::print_formula(string name) {
     auto it = Potions.find(name);
     if (it == Potions.end()) {
@@ -103,6 +152,8 @@ void Potion::print_formula(string name) {
     }
     const Potion& potion = it->second;
     int counter = 0;
+
+    // Print each ingredient in the formula
     for (auto& ingredient : potion.formula) {
         cout << ingredient.first << " " << ingredient.second;
         if (counter != potion.formula.size() - 1) {

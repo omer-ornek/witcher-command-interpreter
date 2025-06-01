@@ -6,63 +6,74 @@
 #include "potion.hpp"
 using namespace std;
 
-/*
-    * Class: Monster
-    Represents a monster in the game. Each monster has a name, effective signs, and effective potions.
-    The class provides methods to encounter monsters, add new monsters, learn new signs, and learn new potions.
-    @param name: The name of the monster.
-    @param effective_signs: A set of signs that are effective against the monster.
-    @param effective_potions: A set of potions that are effective against the monster.
-    @param Monsters: A static map that stores all monsters in the game, with their names as keys and Monster objects as values.
-*/
+/**
+ * @class Monster
+ * @brief Represents a monster in the Witcher world.
+ * 
+ * Each monster has a name and a set of effective potions and signs that can be used to defeat it.
+ * The class provides functionality to learn about monsters, register their weaknesses, and handle encounters.
+ */
 class Monster {
 
     public:
-    static map<string, Monster> Monsters;
+    static map<string, Monster> Monsters; ///< Global registry of all monsters
     string name;
     set<string> effective_signs;
     set<string> effective_potions;
     Monster() = default; 
 
-    /* 
-        * Function: encounter_monster
-        Checks if Geralt can win based on the effective potions and signs. If Geralt has any effective potions or signs, he can win the encounter.
-        All effective potions are used in the encounter if they are available.
-        @param name: The name of the monster to encounter.
-        @return: true if Geralt can win the encounter, false otherwise.  
-    */
+    /**
+     * @brief Attempts to encounter the specified monster using known effective potions or signs.
+     * 
+     * Potions are consumed if available and known to be effective.
+     * A monster can be defeated either by an effective potion or by knowing effective signs.
+     * 
+     * @param name Name of the monster to encounter.
+     * @return true if the encounter is successful (monster can be defeated), false otherwise.
+     */
     static bool encounter_monster(const string& name);
 
-    /* 
-        * Function: add_monster
-        Adds a new monster to the Monsters map. If the monster already exists, it does not add it again.
-        @param name: The name of the monster to add.
-        @return: true if the monster was added successfully, false if it already exists.  
-    */
+    /**
+     * @brief Registers a new monster into the global map if it doesn't already exist.
+     * 
+     * @param name Name of the monster to add.
+     * @return true if the monster was newly added, false if it already existed.
+     */
     static bool add_monster(const string& name);
 
-    /* 
-        * Function: learn_sign
-        Adds a new sign to the monster's effective signs. If the sign already exists, it does not add it again.
-        @param monster_name: The name of the monster to learn the sign for.
-        @param sign_name: The name of the sign to learn.
-        @return: 0 if already known, 1 if another effectiveness is known, 2 if it is the first effective thing against that monster.  
-    */
+    /**
+     * @brief Records a sign that is effective against a given monster.
+     * 
+     * If this is the first known effective method (potion or sign), returns 2.
+     * If added successfully but others were already known, returns 1.
+     * If already known, returns 0.
+     * 
+     * @param monster_name Name of the monster.
+     * @param sign_name Name of the effective sign.
+     * @return int Status code (0 = already known, 1 = added but not first, 2 = first known method).
+     */
     static int learn_sign(const string& monster_name , const string& sign_name);
 
-    /* 
-        * Function: learn_potion
-        Adds a new potion to the monster's effective potions. If the potion already exists, it does not add it again.
-        @param monster_name: The name of the monster to learn the potion for.
-        @param potion_name: The name of the potion to learn.
-        @return: 0 if already known, 1 if another effectiveness is known, 2 if it is the first effective thing against that monster.  
-    */
+    /**
+     * @brief Records a potion that is effective against a given monster.
+     * 
+     * If this is the first known effective method (potion or sign), returns 2.
+     * If added successfully but others were already known, returns 1.
+     * If already known, returns 0.
+     * 
+     * @param monster_name Name of the monster.
+     * @param potion_name Name of the effective potion.
+     * @return int Status code (0 = already known, 1 = added but not first, 2 = first known method).
+     */
     static int learn_potion(const string& monster_name , const string& potion_name);
 
-    /* 
-        * Function: print_effective
-        Prints the effective potions and signs against a monster in alphabetic order.
-        @param name: The name of the monster to print the effective items for.
-    */
+    /**
+     * @brief Prints all effective potions and signs known against the given monster.
+     * 
+     * If no knowledge exists, a warning is displayed.
+     * Output is printed alphabetically and comma-separated.
+     * 
+     * @param name Name of the monster whose weaknesses are to be printed.
+     */
     static void print_effective(string name);
 };

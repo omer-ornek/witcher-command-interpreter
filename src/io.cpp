@@ -5,7 +5,12 @@
 #include "functions.hpp"
 using namespace std;
 
-
+/**
+ * @brief Tokenizes a line of input into meaningful components (words, punctuation).
+ * 
+ * @param line The input line as a string.
+ * @return A vector of tokens (words, ',', '?') extracted from the line.
+ */
 vector<string> io::token_line(const string& line) {
     vector<string> tokens;
     string token;
@@ -13,10 +18,10 @@ vector<string> io::token_line(const string& line) {
     for (size_t i = 0; i < line.length(); ++i) {  
         if (line[i] == ' ' || line[i] == ',' || line[i] == '\n' || line[i] == '?') {
             if (start < i) {
-                token = line.substr(start, i - start);
+                token = line.substr(start, i - start);  // Extract token between delimiters
                 tokens.push_back(token);
             }
-            start = i + 1;
+            start = i + 1; // Move to the next potential token
         }
         if (line[i] == '\n') {
             break;
@@ -29,12 +34,14 @@ vector<string> io::token_line(const string& line) {
         }    
     }
     if (start < line.length()) {
-        token = line.substr(start);
+        token = line.substr(start); // Append any remaining token at end
         tokens.push_back(token);
     }
     return tokens;       
 }
-
+ /**
+ * @brief Checks if a token is entirely alphabetic.
+ */
 bool io::is_alphabetic(const string& token) {
     for (char c : token) {
         if (!((c >= 'A' && c <= 'Z') || (c >= 'a' && c <= 'z'))) {
@@ -44,6 +51,9 @@ bool io::is_alphabetic(const string& token) {
     return true;
 }
 
+/**
+ * @brief Checks if a token is a valid positive integer.
+ */
 bool io::is_postivie_number(const string& token) {
     for (char c : token) {
         if (!(c >= '0' && c <= '9')) {
@@ -57,6 +67,9 @@ bool io::is_postivie_number(const string& token) {
     return true;
 }
 
+/**
+ * @brief Finds the index of a token in a token vector.
+ */
 int io::find_index(const vector<string> tokens, const string& token) {
     for (size_t i = 0; i < tokens.size(); ++i) {
         if (tokens[i] == token) {
@@ -66,18 +79,24 @@ int io::find_index(const vector<string> tokens, const string& token) {
     return -1; // Not found
 }
 
+/**
+ * @brief Locates the character index in the line just after a given token.
+ */
 int io::locate_potion_in_line(const string& line, const string& token) {
     size_t pos = line.find(token);
     if (pos == string::npos) {
         return -1; // Not found
     }
     pos += token.length();
-    while (line[pos] == ' ') {
+    while (line[pos] == ' ') { // Skip trailing spaces
         pos++;
     }
     return pos; // Return the position after the token
 }
 
+/**
+ * @brief Validates a token range to represent a correct ingredient list.
+ */
 bool io::check_ingredient(const vector<string> tokens, int start, int end) {
     if (start > end) return false; // Invalid range
     int range = end - start + 1;   
@@ -102,6 +121,9 @@ bool io::check_ingredient(const vector<string> tokens, int start, int end) {
     return true;
 }
 
+/**
+ * @brief Validates if a series of tokens represent a correctly formatted potion name.
+ */
 // Start: index of the first name of the potion
 // End: index of the last name of the potion before "potion" key word
 bool io::check_potion_name(const string& line, const vector<string> tokens, int start, int end) {
@@ -118,6 +140,9 @@ bool io::check_potion_name(const string& line, const vector<string> tokens, int 
     return true; // return true if all tokens are alphabetic
 }
 
+/**
+ * @brief Main command interpreter that parses and dispatches an input line.
+ */
 int io::execute_line(const string& line) {
     vector<string> tokens = token_line(line);
     int n = tokens.size();    

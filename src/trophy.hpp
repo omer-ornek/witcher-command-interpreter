@@ -4,50 +4,57 @@
 #include <iostream>
 using namespace std;
 
+/**
+ * @class Trophy
+ * @brief Manages trophy items obtained from defeating monsters.
+ * 
+ * Each trophy has a name and an amount. The class provides static methods
+ * to manage and query the trophy inventory globally.
+ */
 class Trophy {
 public:
-    static map<string, Trophy> Trophies;
+    static map<string, Trophy> Trophies; ///< Static map holding all trophies by name
     string name;
     int amount;
 
     Trophy() = default; // Default constructor
-    Trophy(string name) : name(name), amount(1) {} // Constructor with parameters
+
+    /**
+     * @brief Constructs a new Trophy with a given name and sets amount to 1.
+     * @param name The name of the trophy.
+     */
+    Trophy(string name) : name(name), amount(1) {}
     
-    /* 
-        * Function: getTrophyNum
-        * --------------------
-        * This function returns the amount of a specified trophy in the inventory.
-        * If the trophy does not exist, it returns 0.
-        * @param name: The name of the trophy.
-        * @return: The amount of the trophy in the inventory.
-        */
+     /**
+     * @brief Returns the amount of a specified trophy in the inventory.
+     * @param name The name of the trophy.
+     * @return The amount of the trophy if it exists, otherwise 0.
+     */
     static int getTrophyNum(string name); 
-    /* 
-        * Function: earn_trophy
-        * --------------------
-        * This function adds a trophy to the inventory. Will be called when Geralt wins against a monster.
-        * If the trophy already exists, it increases the amount by 1.
-        * If the amount is 0 it removes the trophy from the inventory.
-        * @param name: The name of the trophy.
-        */
+    
+    /**
+     * @brief Adds or removes a trophy from the inventory.
+     * 
+     * If the trophy already exists, its count is increased by `amount`.
+     * If the new amount becomes 0, the trophy is removed from the map.
+     * @param name The name of the trophy.
+     * @param amount The amount to add (or subtract if negative). Default is 1.
+     */
     static void update_trophy(string name, int amount = 1); 
 
-    /* 
-        * Function: is_enough
-        * --------------------
-        * This function checks if there is enough of a specified trophy in the inventory.
-        * @param name: The name of the trophy.
-        * @param amount: The amount of the trophy to check.
-        * @return: true if there is enough of the trophy, false otherwise.
-        */
+    /**
+     * @brief Checks if there is enough of a specified trophy.
+     * @param name The name of the trophy.
+     * @param amount The required minimum quantity.
+     * @return true if the current amount is greater than or equal to the requested amount.
+     */
     static bool is_enough(string name, int amount);
 
-    /* 
-        * Function: print_trophy
-        * --------------------
-        * This function prints the amount of a specified trophy in the inventory.
-        * @param name: The name of the trophy.
-        */
+    /**
+     * @brief Prints all trophies and their quantities in the inventory.
+     * 
+     * If there are no trophies, it prints "None".
+     */
     static void print_all_trophies();
 
 };
