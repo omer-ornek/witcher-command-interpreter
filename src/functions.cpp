@@ -1,4 +1,4 @@
-#include "functions.h"
+#include "functions.hpp"
 
 string functions::token_to_name(int pot_start, int pot_end, vector<string>& tokens) {
     string name = "";

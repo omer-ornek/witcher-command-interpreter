@@ -1,8 +1,8 @@
 #include <iostream>
 #include <string>
 #include <vector>
-#include "io.h"
-#include "functions.h"
+#include "io.hpp"
+#include "functions.hpp"
 using namespace std;
 
 

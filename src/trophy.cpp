@@ -1,4 +1,4 @@
-#include "trophy.h"
+#include "trophy.hpp"
 
 map<string, Trophy> Trophy::Trophies;
 

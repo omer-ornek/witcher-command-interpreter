@@ -1,4 +1,4 @@
-#include "ingredient.h"
+#include "ingredient.hpp"
 using namespace std;
 
 map<string, Ingredient> Ingredient::Ingredients;

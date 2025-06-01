@@ -1,9 +1,9 @@
 #include <iostream>
-#include "potion.h"
+#include "potion.hpp"
 #include <string>
 #include <vector>
 #include <set>
-#include "potion.h"
+#include "potion.hpp"
 using namespace std;
 
 map<string, Potion> Potion::Potions;

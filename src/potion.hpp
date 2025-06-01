@@ -4,7 +4,7 @@
 #include <vector>
 #include <iostream>
 #include <algorithm>
-#include "ingredient.h"
+#include "ingredient.hpp"
 using namespace std;
 
 class Potion {

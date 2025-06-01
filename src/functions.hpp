@@ -1,7 +1,7 @@
-#include "potion.h"
-#include "ingredient.h"
-#include "monster.h"
-#include "trophy.h"
+#include "potion.hpp"
+#include "ingredient.hpp"
+#include "monster.hpp"
+#include "trophy.hpp"
 #include <iostream>
 
 using namespace std;
